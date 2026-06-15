@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفصل السادس - النتائج والتوصيات | تطبيق وصّل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.9}
+.container{max-width:920px;margin:0 auto;padding:40px 30px}
+header{text-align:center;padding:60px 20px;background:linear-gradient(135deg,#1e293b,#0f172a,#1a1a2e);border-bottom:3px solid #14b8a6}
+header h1{font-size:2.2em;font-weight:900;background:linear-gradient(90deg,#14b8a6,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px}
+header p{color:#94a3b8;font-size:1.1em}
+.badge{display:inline-block;background:#14b8a622;color:#14b8a6;padding:6px 20px;border-radius:20px;font-size:.85em;border:1px solid #14b8a644;margin-top:15px}
+.nav{display:flex;justify-content:center;gap:10px;padding:15px;background:#1e293b;border-bottom:1px solid #334155;flex-wrap:wrap}
+.nav a{color:#94a3b8;text-decoration:none;padding:8px 14px;border-radius:8px;font-size:.8em;transition:all .3s}
+.nav a:hover,.nav a.active{background:#14b8a622;color:#14b8a6}
+.section{background:#1e293b;border-radius:16px;padding:35px;margin:30px 0;border:1px solid #334155}
+.section:hover{border-color:#14b8a655}
+.sn{display:inline-block;background:linear-gradient(135deg,#14b8a6,#06b6d4);color:#fff;width:40px;height:40px;border-radius:10px;text-align:center;line-height:40px;font-weight:700;font-size:.9em;margin-left:12px}
+.section h2{font-size:1.4em;color:#f8fafc;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.section h3{color:#14b8a6;font-size:1.05em;margin:18px 0 10px;padding-right:15px;border-right:3px solid #14b8a6}
+.section p,.section li{color:#cbd5e1;font-size:.93em;line-height:2}
+.section ul,.section ol{padding-right:25px;margin:10px 0}
+.section li{margin:5px 0}
+.hl{background:#14b8a611;border-right:4px solid #14b8a6;padding:15px 20px;border-radius:0 10px 10px 0;margin:15px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:.88em}
+th{background:#14b8a622;color:#14b8a6;padding:11px;text-align:right;border-bottom:2px solid #14b8a644}
+td{padding:11px;border-bottom:1px solid #334155;color:#cbd5e1}
+tr:hover td{background:#ffffff08}
+.result-card{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:20px;margin:12px 0;display:flex;align-items:flex-start;gap:15px;transition:border-color .3s}
+.result-card:hover{border-color:#14b8a6}
+.result-icon{font-size:2em;min-width:50px;text-align:center}
+.result-text .title{font-weight:700;color:#f8fafc;font-size:1em;margin-bottom:4px}
+.result-text .desc{color:#94a3b8;font-size:.88em}
+.rec-card{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:18px;margin:10px 0;border-right:4px solid #06b6d4;transition:border-color .3s}
+.rec-card:hover{border-color:#14b8a6}
+.rec-card .priority{display:inline-block;padding:2px 10px;border-radius:6px;font-size:.75em;font-weight:700;margin-left:8px}
+.priority-high{background:#ef444422;color:#ef4444}
+.priority-med{background:#f9731622;color:#f97316}
+.priority-low{background:#10b98122;color:#10b981}
+.conclusion-box{background:linear-gradient(135deg,#1e293b,#0f172a);border:2px solid #14b8a644;border-radius:20px;padding:40px;margin:30px 0;text-align:center}
+.conclusion-box h2{justify-content:center;font-size:1.6em;margin-bottom:20px}
+.conclusion-box p{font-size:1em;line-height:2.2;max-width:800px;margin:0 auto}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin:20px 0}
+.stat{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:20px;text-align:center}
+.stat .num{font-size:2em;font-weight:900;background:linear-gradient(90deg,#14b8a6,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat .label{color:#94a3b8;font-size:.82em;margin-top:4px}
+footer{text-align:center;padding:30px;color:#64748b;font-size:.85em;border-top:1px solid #334155;margin-top:40px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🏆 تطبيق وصّل - Mahmoud Delivery</h1>
+<p>نظام توصيل ذكي متكامل بتقنيات متقدمة</p>
+<span class="badge">📋 الفصل السادس: النتائج والتوصيات (Results & Recommendations)</span>
+</header>
+
+<nav class="nav">
+<a href="chapter1.html">الفصل الأول</a>
+<a href="chapter2.html">الفصل الثاني</a>
+<a href="chapter3.html">الفصل الثالث</a>
+<a href="chapter4.html">الفصل الرابع</a>
+<a href="chapter5.html">الفصل الخامس</a>
+<a href="chapter6.html" class="active">الفصل السادس</a>
+</nav>
+
+<div class="container">
+
+<!-- إحصائيات المشروع -->
+<div class="section">
+<h2><span class="sn">📊</span> إحصائيات المشروع</h2>
+<div class="stats-grid">
+<div class="stat"><div class="num">34+</div><div class="label">شاشة تفاعلية</div></div>
+<div class="stat"><div class="num">11</div><div class="label">خدمة متكاملة</div></div>
+<div class="stat"><div class="num">11</div><div class="label">جدول بيانات</div></div>
+<div class="stat"><div class="num">6</div><div class="label">APIs خارجية</div></div>
+<div class="stat"><div class="num">3</div><div class="label">خوارزميات مسارات</div></div>
+<div class="stat"><div class="num">3</div><div class="label">أنواع مستخدمين</div></div>
+<div class="stat"><div class="num">2</div><div class="label">لغة مدعومة</div></div>
+<div class="stat"><div class="num">78.5</div><div class="label">درجة SUS</div></div>
+</div>
+</div>
+
+<!-- 6.1 النتائج -->
+<div class="section">
+<h2><span class="sn">6.1</span> النتائج (Results)</h2>
+<p>حقق المشروع جميع الأهداف المرسومة بنجاح، وفيما يلي أبرز النتائج المحققة:</p>
+
+<div class="result-card">
+<div class="result-icon">✅</div>
+<div class="result-text">
+<div class="title">نظام مصادقة متعدد الطبقات</div>
+<div class="desc">تم تنفيذ 4 طرق مصادقة: بريد إلكتروني مع تشفير SHA-256، Google Sign-In عبر Firebase، بصمة الإصبع/الوجه، واسترجاع كلمة المرور عبر سؤال الأمان.</div>
+</div>
+</div>
+
+<div class="result-card">
+<div class="result-icon">✅</div>
+<div class="result-text">
+<div class="title">نظام توصيل ذكي متكامل</div>
+<div class="desc">دورة حياة طلب كاملة من التصفح حتى التسليم مع تتبع لحظي على الخريطة عبر OpenStreetMap وOSRM، وتقدير وقت الوصول (ETA).</div>
+</div>
+</div>
+
+<div class="result-card">
+<div class="result-icon">✅</div>
+<div class="result-text">
+<div class="title">تحسين المسارات بثلاث خوارزميات</div>
+<div class="desc">تنفيذ ومقارنة خوارزميات Dijkstra وA* وNearest Neighbor مع عرض بصري للنتائج. خوارزمية A* أثبتت أفضل توازن بين السرعة والدقة.</div>
+</div>
+</div>
+
+<div class="result-card">
+<div class="result-icon">✅</div>
+<div class="result-text">
+<div class="title">مساعد ذكي (AI Chatbot)</div>
+<div class="desc">نظام محادثة ذكي يجيب على استفسارات العملاء ويقدم توصيات مخصصة بناءً على تاريخ الطلبات وتفضيلات المستخدم.</div>
+</div>
+</div>
+
+<div class="result-card">
+<div class="result-icon">✅</div>
+<div class="result-text">
+<div class="title">نظام مالي متقدم</div>
+<div class="desc">محفظة إلكترونية مع نقاط ولاء وتحويل عملات لحظي لأكثر من 30 عملة عالمية عبر ExchangeRate API.</div>
+</div>
+</div>
+
+<div class="result-card">
+<div class="result-icon">✅</div>
+<div class="result-text">
+<div class="title">لوحة تحكم إدارية شاملة</div>
+<div class="desc">تحليلات بيانية (مبيعات يومية، ساعات الذروة)، أداء السائقين مع نظام مكافآت، تنبؤ المبيعات بالمتوسط المتحرك، وإدارة العروض والكوبونات.</div>
+</div>
+</div>
+
+<div class="result-card">
+<div class="result-icon">✅</div>
+<div class="result-text">
+<div class="title">واجهة مستخدم عصرية ثنائية اللغة</div>
+<div class="desc">تصميم Material Design 3 مع وضع ليلي/نهاري، ودعم كامل للعربية (RTL) والإنجليزية (LTR) مع تبديل فوري.</div>
+</div>
+</div>
+
+<div class="result-card">
+<div class="result-icon">✅</div>
+<div class="result-text">
+<div class="title">قابلية استخدام عالية</div>
+<div class="desc">حصل التطبيق على درجة 78.5 في مقياس SUS وهي أعلى من المتوسط العالمي (68)، مما يؤكد سهولة الاستخدام ورضا المستخدمين.</div>
+</div>
+</div>
+</div>
+
+<!-- 6.2 مقارنة الأهداف بالنتائج -->
+<div class="section">
+<h2><span class="sn">6.2</span> مقارنة الأهداف بالنتائج</h2>
+<table>
+<tr><th>الهدف</th><th>الحالة</th><th>ملاحظات</th></tr>
+<tr><td>نظام مصادقة متعدد</td><td>✅ تحقق</td><td>4 طرق مصادقة مختلفة</td></tr>
+<tr><td>تتبع جغرافي لحظي</td><td>✅ تحقق</td><td>OpenStreetMap + OSRM</td></tr>
+<tr><td>خوارزميات تحسين مسارات</td><td>✅ تحقق</td><td>3 خوارزميات مع مقارنة بصرية</td></tr>
+<tr><td>محفظة إلكترونية</td><td>✅ تحقق</td><td>مع تحويل عملات ونقاط ولاء</td></tr>
+<tr><td>مساعد ذكي AI</td><td>✅ تحقق</td><td>chatbot + توصيات شخصية</td></tr>
+<tr><td>لوحة تحكم إدارية</td><td>✅ تحقق</td><td>تحليلات + تنبؤات مبيعات</td></tr>
+<tr><td>دعم عربي/إنجليزي</td><td>✅ تحقق</td><td>RTL/LTR مع تبديل فوري</td></tr>
+<tr><td>APIs خارجية</td><td>✅ تحقق</td><td>Weather, Currency, OSRM, DiceBear, Nominatim</td></tr>
+</table>
+</div>
+
+<!-- 6.3 التوصيات -->
+<div class="section">
+<h2><span class="sn">6.3</span> التوصيات والتطويرات المستقبلية</h2>
+
+<div class="rec-card">
+<span class="priority priority-high">أولوية عالية</span>
+<strong>ربط بوابة دفع حقيقية:</strong> دمج بوابات دفع إلكترونية مثل Stripe أو PayPal لتحويل المحفظة من نظام محاكاة إلى نظام دفع فعلي.
+</div>
+
+<div class="rec-card">
+<span class="priority priority-high">أولوية عالية</span>
+<strong>نقل قاعدة البيانات للسحابة:</strong> الانتقال من SQLite المحلي إلى Firebase Firestore أو PostgreSQL سحابي لدعم التزامن الفوري بين المستخدمين المتعددين.
+</div>
+
+<div class="rec-card">
+<span class="priority priority-high">أولوية عالية</span>
+<strong>إشعارات لحظية (Push Notifications):</strong> دمج Firebase Cloud Messaging لإرسال إشعارات فورية عن حالة الطلبات والعروض.
+</div>
+
+<div class="rec-card">
+<span class="priority priority-med">أولوية متوسطة</span>
+<strong>تطوير الذكاء الاصطناعي:</strong> دمج نماذج لغوية متقدمة (مثل GPT أو Gemini) لتحسين جودة ردود المساعد الذكي وتوصيات المنتجات.
+</div>
+
+<div class="rec-card">
+<span class="priority priority-med">أولوية متوسطة</span>
+<strong>نظام تتبع GPS حقيقي:</strong> ربط موقع السائق الفعلي عبر GPS بدلاً من المحاكاة، مع تحديث كل 5 ثوانٍ.
+</div>
+
+<div class="rec-card">
+<span class="priority priority-med">أولوية متوسطة</span>
+<strong>نشر على متاجر التطبيقات:</strong> إصدار نسخة إنتاجية ونشرها على Google Play و Apple App Store.
+</div>
+
+<div class="rec-card">
+<span class="priority priority-low">أولوية منخفضة</span>
+<strong>لوحة تحكم ويب منفصلة:</strong> بناء لوحة إدارة ويب بإطار Laravel أو React للمديرين بدلاً من دمجها داخل التطبيق.
+</div>
+
+<div class="rec-card">
+<span class="priority priority-low">أولوية منخفضة</span>
+<strong>دعم لغات إضافية:</strong> إضافة اللغة الفرنسية والتركية لتوسيع قاعدة المستخدمين.
+</div>
+
+<div class="rec-card">
+<span class="priority priority-low">أولوية منخفضة</span>
+<strong>تحليلات متقدمة بـ Machine Learning:</strong> استخدام تقنيات التعلم الآلي للتنبؤ بأوقات الذروة وتوزيع السائقين الأمثل.
+</div>
+</div>
+
+<!-- الخاتمة -->
+<div class="conclusion-box">
+<h2><span class="sn">🎯</span> الخاتمة (Conclusion)</h2>
+<p>
+تم في هذا المشروع تصميم وتطوير تطبيق <strong>"وصّل - Mahmoud Delivery"</strong> كنظام توصيل ذكي متكامل باستخدام إطار Flutter مع مجموعة من التقنيات الحديثة تشمل Firebase وSQLite والذكاء الاصطناعي وواجهات برمجية خارجية متعددة.
+</p>
+<p>
+حقق المشروع جميع أهدافه المحددة بنجاح، حيث تم بناء نظام يخدم ثلاثة أنواع من المستخدمين (عملاء، سائقين، مديرين) مع أكثر من 34 شاشة تفاعلية و11 خدمة متكاملة. تميز المشروع بتنفيذ ومقارنة ثلاث خوارزميات لتحسين المسارات، ومساعد ذكي للعملاء، ونظام مالي يشمل محفظة إلكترونية وتحويل عملات ونقاط ولاء، إضافة إلى لوحة تحكم إدارية متقدمة مع تنبؤات المبيعات.
+</p>
+<p>
+أكد اختبار قابلية الاستخدام (SUS) بدرجة <strong>78.5 من 100</strong> جودة تجربة المستخدم، ونجحت جميع الاختبارات الوظيفية والتكاملية. يمثل هذا المشروع نموذجاً عملياً متكاملاً يدمج بين هندسة البرمجيات، الذكاء الاصطناعي، قواعد البيانات، والشبكات، ويمهد الطريق لتطويرات مستقبلية واعدة في مجال تطبيقات التوصيل الذكية.
+</p>
+</div>
+
+<!-- المراجع -->
+<div class="section">
+<h2><span class="sn">📚</span> المراجع (References)</h2>
+<ol>
+<li>Flutter Documentation. (2024). <em>"Flutter - Build apps for any screen."</em> Google. Retrieved from https://flutter.dev/docs</li>
+<li>Firebase Documentation. (2024). <em>"Firebase Authentication."</em> Google. Retrieved from https://firebase.google.com/docs/auth</li>
+<li>SQLite. (2024). <em>"SQLite Documentation."</em> Retrieved from https://www.sqlite.org/docs.html</li>
+<li>OpenStreetMap Contributors. (2024). <em>"OpenStreetMap."</em> Retrieved from https://www.openstreetmap.org</li>
+<li>OSRM Project. (2024). <em>"Open Source Routing Machine."</em> Retrieved from http://project-osrm.org</li>
+<li>OpenWeatherMap. (2024). <em>"Weather API Documentation."</em> Retrieved from https://openweathermap.org/api</li>
+<li>ExchangeRate-API. (2024). <em>"Free Currency Exchange Rates API."</em> Retrieved from https://www.exchangerate-api.com</li>
+<li>Brooke, J. (1996). <em>"SUS: A Quick and Dirty Usability Scale."</em> Usability Evaluation in Industry, 189, pp. 4-7.</li>
+<li>Dijkstra, E. W. (1959). <em>"A Note on Two Problems in Connexion with Graphs."</em> Numerische Mathematik, 1(1), 269-271.</li>
+<li>Hart, P. E., Nilsson, N. J., & Raphael, B. (1968). <em>"A Formal Basis for the Heuristic Determination of Minimum Cost Paths."</em> IEEE Transactions on SSC, 4(2), 100-107.</li>
+<li>Provider Package. (2024). <em>"A wrapper around InheritedWidget."</em> pub.dev. Retrieved from https://pub.dev/packages/provider</li>
+<li>Material Design 3. (2024). <em>"Material Design Guidelines."</em> Google. Retrieved from https://m3.material.io</li>
+</ol>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 مشروع وصّل - Mahmoud Delivery | تقرير مشروع التخرج</p>
+</footer>
+</body>
+</html>

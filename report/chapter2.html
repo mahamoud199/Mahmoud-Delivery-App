@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفصل الثاني - الخلفية النظرية | تطبيق وصّل للتوصيل الذكي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.9}
+.container{max-width:900px;margin:0 auto;padding:40px 30px}
+header{text-align:center;padding:60px 20px;background:linear-gradient(135deg,#1e293b 0%,#0f172a 50%,#1a1a2e 100%);border-bottom:3px solid #3b82f6}
+header h1{font-size:2.2em;font-weight:900;background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px}
+header p{color:#94a3b8;font-size:1.1em}
+.badge{display:inline-block;background:#3b82f622;color:#3b82f6;padding:6px 20px;border-radius:20px;font-size:0.85em;border:1px solid #3b82f644;margin-top:15px}
+.nav{display:flex;justify-content:center;gap:15px;padding:15px;background:#1e293b;border-bottom:1px solid #334155}
+.nav a{color:#94a3b8;text-decoration:none;padding:8px 18px;border-radius:8px;font-size:0.85em;transition:all .3s}
+.nav a:hover,.nav a.active{background:#3b82f622;color:#3b82f6}
+.section{background:#1e293b;border-radius:16px;padding:35px;margin:30px 0;border:1px solid #334155;transition:border-color .3s}
+.section:hover{border-color:#3b82f655}
+.section-num{display:inline-block;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;width:40px;height:40px;border-radius:10px;text-align:center;line-height:40px;font-weight:700;font-size:0.9em;margin-left:12px}
+.section h2{font-size:1.5em;color:#f8fafc;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.section h3{color:#3b82f6;font-size:1.1em;margin:18px 0 10px;padding-right:15px;border-right:3px solid #3b82f6}
+.section h4{color:#8b5cf6;font-size:1em;margin:14px 0 8px}
+.section p,.section li{color:#cbd5e1;font-size:0.95em;line-height:2}
+.section ul{padding-right:25px;margin:10px 0}
+.section li{margin:6px 0}
+.highlight{background:#3b82f611;border-right:4px solid #3b82f6;padding:15px 20px;border-radius:0 10px 10px 0;margin:15px 0}
+.purple-highlight{background:#8b5cf611;border-right:4px solid #8b5cf6;padding:15px 20px;border-radius:0 10px 10px 0;margin:15px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:0.9em}
+th{background:#3b82f622;color:#3b82f6;padding:12px;text-align:right;border-bottom:2px solid #3b82f644}
+td{padding:12px;border-bottom:1px solid #334155;color:#cbd5e1}
+tr:hover td{background:#ffffff08}
+.tech-card{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:20px;margin:12px 0;transition:border-color .3s}
+.tech-card:hover{border-color:#3b82f6}
+.tech-card .title{font-weight:700;color:#f8fafc;font-size:1.05em;margin-bottom:8px}
+.code-block{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:15px;margin:12px 0;font-family:monospace;font-size:0.85em;color:#a5f3fc;direction:ltr;text-align:left;overflow-x:auto}
+footer{text-align:center;padding:30px;color:#64748b;font-size:0.85em;border-top:1px solid #334155;margin-top:40px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 تطبيق وصّل - Mahmoud Delivery</h1>
+<p>نظام توصيل ذكي متكامل بتقنيات متقدمة</p>
+<span class="badge">📖 الفصل الثاني: الخلفية النظرية (Literature Review)</span>
+</header>
+
+<nav class="nav">
+<a href="chapter1.html">الفصل الأول</a>
+<a href="chapter2.html" class="active">الفصل الثاني</a>
+</nav>
+
+<div class="container">
+
+<!-- 2.1 مفهوم تطبيقات التوصيل -->
+<div class="section">
+<h2><span class="section-num">2.1</span> مفهوم تطبيقات التوصيل الذكي</h2>
+<p>تطبيقات التوصيل الذكية هي منصات رقمية تعمل على الأجهزة المحمولة وتربط بين ثلاثة أطراف رئيسية: <strong>العميل</strong> الذي يطلب المنتج، <strong>المتجر أو المطعم</strong> الذي يوفر المنتج، و<strong>السائق</strong> الذي ينفذ عملية التوصيل. تعتمد هذه التطبيقات على تقنيات متعددة تشمل تحديد الموقع الجغرافي (GPS)، وخوارزميات تحسين المسارات، وأنظمة الدفع الإلكتروني، والإشعارات اللحظية.</p>
+<div class="highlight">
+<strong>النموذج التشغيلي:</strong> يعمل التطبيق وفق نموذج الاقتصاد التشاركي (Sharing Economy) حيث يربط بين مقدمي الخدمة والمستفيدين عبر منصة تقنية واحدة تدير العمليات وتضمن جودة الخدمة.
+</div>
+<h3>دورة حياة الطلب في النظام</h3>
+<ul>
+<li><strong>1. التصفح والاختيار:</strong> يتصفح العميل المتاجر والمنتجات ويضيفها إلى السلة.</li>
+<li><strong>2. تأكيد الطلب:</strong> يختار العميل عنوان التوصيل وطريقة الدفع ويؤكد الطلب.</li>
+<li><strong>3. تجهيز الطلب:</strong> يستقبل المتجر الطلب ويبدأ في تجهيزه.</li>
+<li><strong>4. التوصيل:</strong> يتسلم السائق الطلب ويتوجه للعميل عبر أفضل مسار.</li>
+<li><strong>5. التتبع اللحظي:</strong> يتابع العميل موقع السائق على الخريطة.</li>
+<li><strong>6. التسليم والتقييم:</strong> يستلم العميل الطلب ويقيّم الخدمة.</li>
+</ul>
+</div>
+
+<!-- 2.2 التقنيات المستخدمة -->
+<div class="section">
+<h2><span class="section-num">2.2</span> التقنيات المستخدمة في المشروع</h2>
+
+<h3>2.2.1 إطار Flutter</h3>
+<div class="tech-card">
+<div class="title">📱 Flutter Framework</div>
+<p>هو إطار عمل مفتوح المصدر طورته شركة Google لبناء تطبيقات متعددة المنصات (Cross-platform) من قاعدة كود واحدة. يستخدم لغة Dart ويعتمد على نظام الـ Widgets لبناء واجهات المستخدم. يتميز Flutter بـ:</p>
+<ul>
+<li><strong>Hot Reload:</strong> تحديث فوري للتغييرات أثناء التطوير.</li>
+<li><strong>أداء عالي:</strong> يُترجم مباشرة إلى كود آلة (Native Code).</li>
+<li><strong>واجهات متعددة:</strong> دعم Android, iOS, Web, Desktop من كود واحد.</li>
+<li><strong>إدارة الحالة:</strong> نمط Provider المستخدم في المشروع لإدارة الحالة التفاعلية.</li>
+</ul>
+</div>
+
+<h3>2.2.2 Firebase</h3>
+<div class="tech-card">
+<div class="title">🔥 Firebase Platform</div>
+<p>منصة سحابية من Google توفر مجموعة خدمات متكاملة لتطوير التطبيقات. في مشروعنا تم استخدام:</p>
+<ul>
+<li><strong>Firebase Authentication:</strong> نظام مصادقة يدعم تسجيل الدخول بالبريد الإلكتروني وحساب Google.</li>
+<li><strong>Firebase Core:</strong> البنية الأساسية لتهيئة خدمات Firebase.</li>
+</ul>
+</div>
+
+<h3>2.2.3 قاعدة بيانات SQLite</h3>
+<div class="tech-card">
+<div class="title">🗄️ SQLite Database</div>
+<p>نظام إدارة قواعد بيانات علائقية خفيف الوزن يعمل محلياً على الجهاز دون الحاجة لخادم منفصل. يتميز بـ:</p>
+<ul>
+<li>سرعة عالية في القراءة والكتابة.</li>
+<li>لا يحتاج اتصال بالإنترنت للعمل (Offline-first).</li>
+<li>دعم كامل لعبارات SQL القياسية.</li>
+<li>حجم صغير جداً (أقل من 600 كيلوبايت).</li>
+</ul>
+<p>في المشروع، تحتوي قاعدة البيانات على جداول: <strong>users, products, restaurants, orders, reviews, chats, addresses, offers_banners, driver_performance, order_locations</strong>.</p>
+</div>
+
+<h3>2.2.4 خرائط OpenStreetMap و OSRM</h3>
+<div class="tech-card">
+<div class="title">🗺️ OpenStreetMap & OSRM</div>
+<p><strong>OpenStreetMap (OSM)</strong> هو مشروع خرائط مفتوح المصدر يوفر بيانات جغرافية مجانية. تم استخدامه عبر مكتبة <code>flutter_map</code> لعرض الخرائط التفاعلية.</p>
+<p><strong>OSRM (Open Source Routing Machine)</strong> هو محرك حساب مسارات مفتوح المصدر يوفر:</p>
+<ul>
+<li>حساب أقصر مسار بين نقطتين.</li>
+<li>تقدير وقت الوصول (ETA).</li>
+<li>حساب المسافة الفعلية على الطرق.</li>
+</ul>
+</div>
+
+<h3>2.2.5 واجهات برمجية خارجية (APIs)</h3>
+<div class="tech-card">
+<div class="title">🌐 External APIs</div>
+<ul>
+<li><strong>OpenWeatherMap API:</strong> توفر بيانات الطقس اللحظية لتنبيه العملاء والسائقين بالظروف الجوية المؤثرة على التوصيل.</li>
+<li><strong>ExchangeRate API:</strong> توفر أسعار صرف العملات اللحظية لنظام المحفظة الإلكترونية متعدد العملات.</li>
+<li><strong>DiceBear Avatars API:</strong> توليد صور شخصية ديناميكية للمستخدمين تلقائياً.</li>
+<li><strong>Nominatim API:</strong> تحويل الإحداثيات الجغرافية إلى عناوين نصية (Reverse Geocoding).</li>
+</ul>
+</div>
+</div>
+
+<!-- 2.3 خوارزميات تحسين المسارات -->
+<div class="section">
+<h2><span class="section-num">2.3</span> خوارزميات تحسين المسارات</h2>
+<p>يستخدم المشروع ثلاث خوارزميات رئيسية لتحسين مسارات التوصيل مع إمكانية المقارنة بينها:</p>
+
+<h3>خوارزمية Dijkstra</h3>
+<p>خوارزمية كلاسيكية لإيجاد أقصر مسار في الرسم البياني الموزون (Weighted Graph). تعمل بشكل جشع (Greedy) باختيار العقدة الأقرب في كل خطوة. تعقيدها الزمني O(V²) أو O((V+E) log V) مع استخدام Priority Queue.</p>
+
+<h3>خوارزمية A* (A-Star)</h3>
+<p>تحسين لخوارزمية Dijkstra بإضافة دالة استدلال (Heuristic Function) تقدّر المسافة المتبقية للهدف. هذا يجعلها أسرع في الوصول للحل لأنها توجه البحث نحو الهدف. تستخدم صيغة: <strong>f(n) = g(n) + h(n)</strong></p>
+
+<h3>خوارزمية Nearest Neighbor</h3>
+<p>خوارزمية بسيطة وسريعة لمسألة البائع المتجول (TSP). تبدأ من نقطة وتنتقل دائماً لأقرب نقطة لم تُزَر. سريعة التنفيذ لكنها لا تضمن الحل الأمثل.</p>
+
+<table>
+<tr><th>المعيار</th><th>Dijkstra</th><th>A*</th><th>Nearest Neighbor</th></tr>
+<tr><td>الدقة</td><td>مثالية ✅</td><td>مثالية ✅</td><td>تقريبية ⚠️</td></tr>
+<tr><td>السرعة</td><td>متوسطة</td><td>سريعة</td><td>أسرع</td></tr>
+<tr><td>التعقيد</td><td>O((V+E)logV)</td><td>يعتمد على h(n)</td><td>O(n²)</td></tr>
+<tr><td>الاستخدام الأمثل</td><td>نقطة لنقطة</td><td>نقطة لنقطة</td><td>نقاط متعددة</td></tr>
+</table>
+</div>
+
+<!-- 2.4 الذكاء الاصطناعي -->
+<div class="section">
+<h2><span class="section-num">2.4</span> الذكاء الاصطناعي في تطبيقات التوصيل</h2>
+<p>يوظف المشروع تقنيات الذكاء الاصطناعي في عدة جوانب:</p>
+
+<h3>المساعد الذكي (AI Chatbot)</h3>
+<p>نظام محادثة ذكي مدمج في التطبيق يقدم:</p>
+<ul>
+<li>الإجابة على استفسارات العملاء حول الطلبات والخدمات.</li>
+<li>توصيات مخصصة بناءً على تاريخ الطلبات وتفضيلات المستخدم.</li>
+<li>المساعدة في تتبع الطلبات واستكشاف المشكلات.</li>
+</ul>
+
+<h3>نظام التوصيات الذكية</h3>
+<p>يحلل سلوك المستخدم وتاريخ طلباته لتقديم توصيات شخصية للمنتجات والمطاعم باستخدام خوارزميات التصفية التعاونية (Collaborative Filtering).</p>
+
+<h3>التنبؤ بالمبيعات</h3>
+<p>يستخدم تقنية المتوسط المتحرك (Moving Average) مع تحليل الاتجاه (Trend Analysis) للتنبؤ بمبيعات الأيام القادمة، مع مراعاة عامل عطلة نهاية الأسبوع.</p>
+</div>
+
+<!-- 2.5 أمن المعلومات -->
+<div class="section">
+<h2><span class="section-num">2.5</span> أمن المعلومات والمصادقة</h2>
+<p>يطبق المشروع عدة طبقات أمنية:</p>
+<ul>
+<li><strong>تشفير كلمات المرور:</strong> باستخدام خوارزمية SHA-256 عبر مكتبة crypto.</li>
+<li><strong>المصادقة البيومترية:</strong> دعم بصمة الإصبع والوجه عبر مكتبة local_auth.</li>
+<li><strong>التخزين الآمن:</strong> حفظ البيانات الحساسة في flutter_secure_storage المشفر.</li>
+<li><strong>مصادقة Firebase:</strong> استخدام بروتوكولات OAuth 2.0 لتسجيل الدخول بـ Google.</li>
+<li><strong>سؤال الأمان:</strong> نظام استرجاع كلمة المرور عبر سؤال أمان شخصي.</li>
+</ul>
+</div>
+
+<!-- 2.6 تصميم واجهات المستخدم -->
+<div class="section">
+<h2><span class="section-num">2.6</span> تصميم واجهات المستخدم (UI/UX)</h2>
+<p>يتبع المشروع مبادئ <strong>Material Design 3</strong> من Google مع تخصيصات عربية:</p>
+<ul>
+<li><strong>نظام ألوان ديناميكي:</strong> وضع فاتح ومظلم (Dark/Light Mode) مع ألوان متناسقة.</li>
+<li><strong>دعم RTL كامل:</strong> جميع الواجهات تدعم الاتجاه من اليمين لليسار للغة العربية.</li>
+<li><strong>تعدد اللغات:</strong> ملفات ترجمة JSON منفصلة (ar.json, en.json) مع تبديل ديناميكي.</li>
+<li><strong>تصميم متجاوب:</strong> واجهات تتكيف مع أحجام الشاشات المختلفة.</li>
+<li><strong>رسوم متحركة:</strong> انتقالات سلسة ومؤثرات بصرية لتحسين تجربة المستخدم.</li>
+</ul>
+<div class="highlight">
+<strong>اختبار قابلية الاستخدام (SUS):</strong> يتضمن التطبيق شاشة مدمجة لاستبيان System Usability Scale المكون من 10 أسئلة لقياس رضا المستخدمين.
+</div>
+</div>
+
+<!-- 2.7 الأنظمة المشابهة -->
+<div class="section">
+<h2><span class="section-num">2.7</span> الأنظمة المشابهة ومقارنتها</h2>
+
+<h3>2.7.1 تطبيق Uber Eats</h3>
+<p>منصة توصيل طعام عالمية تابعة لشركة Uber، تعمل في أكثر من 6000 مدينة. تتميز بنظام تتبع متقدم وخوارزميات توزيع ذكية، لكنها تعتمد على تطوير أصلي (Native) لكل منصة مما يزيد التكلفة.</p>
+
+<h3>2.7.2 تطبيق Talabat</h3>
+<p>أكبر منصة توصيل في الشرق الأوسط، تخدم أكثر من 8 دول. تتميز بدعم اللغة العربية وتعدد خيارات الدفع، لكنها تفتقر لأدوات تحليل متقدمة مفتوحة للمستخدمين.</p>
+
+<h3>2.7.3 تطبيق Deliveroo</h3>
+<p>منصة بريطانية تركز على جودة المطاعم المختارة. تتميز بخوارزمية "Frank" لتوزيع الطلبات على السائقين، لكن انتشارها محدود جغرافياً.</p>
+
+<h3>مقارنة شاملة</h3>
+<table>
+<tr><th>الميزة</th><th>Uber Eats</th><th>Talabat</th><th>Deliveroo</th><th>وصّل ✅</th></tr>
+<tr><td>Cross-platform</td><td>Native</td><td>Hybrid</td><td>Native</td><td>Flutter ✅</td></tr>
+<tr><td>AI Chatbot</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+<tr><td>مقارنة خوارزميات</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+<tr><td>SUS Test مدمج</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+<tr><td>محفظة + عملات</td><td>✅</td><td>✅</td><td>✅</td><td>✅ + تحويل</td></tr>
+<tr><td>تنبؤ مبيعات</td><td>داخلي</td><td>داخلي</td><td>داخلي</td><td>✅ مرئي</td></tr>
+<tr><td>مفتوح المصدر</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+</table>
+</div>
+
+<!-- 2.8 نمط إدارة الحالة -->
+<div class="section">
+<h2><span class="section-num">2.8</span> أنماط إدارة الحالة (State Management)</h2>
+<p>يستخدم المشروع نمط <strong>Provider Pattern</strong> لإدارة الحالة في Flutter. يعتبر Provider الحل الرسمي الموصى به من Google لإدارة الحالة التفاعلية:</p>
+<ul>
+<li><strong>ThemeProvider:</strong> إدارة الوضع الليلي/النهاري وتبديل السمات.</li>
+<li><strong>LanguageProvider:</strong> إدارة تبديل اللغة بين العربية والإنجليزية.</li>
+<li><strong>CartProvider:</strong> إدارة سلة التسوق (إضافة، حذف، تحديث الكميات).</li>
+<li><strong>FavoritesProvider:</strong> إدارة قائمة المنتجات المفضلة.</li>
+</ul>
+<div class="purple-highlight">
+<strong>لماذا Provider؟</strong> يوفر فصلاً واضحاً بين منطق الأعمال (Business Logic) وواجهة المستخدم (UI)، مع أداء عالي بفضل إعادة بناء الأجزاء المتأثرة فقط من شجرة الـ Widgets.
+</div>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 مشروع وصّل - Mahmoud Delivery | تقرير مشروع التخرج - الفصل الثاني</p>
+</footer>
+
+</body>
+</html>

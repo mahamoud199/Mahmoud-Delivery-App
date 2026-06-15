@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفصل الرابع - تصميم النظام | تطبيق وصّل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.9}
+.container{max-width:920px;margin:0 auto;padding:40px 30px}
+header{text-align:center;padding:60px 20px;background:linear-gradient(135deg,#1e293b,#0f172a,#1a1a2e);border-bottom:3px solid #a855f7}
+header h1{font-size:2.2em;font-weight:900;background:linear-gradient(90deg,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px}
+header p{color:#94a3b8;font-size:1.1em}
+.badge{display:inline-block;background:#a855f722;color:#a855f7;padding:6px 20px;border-radius:20px;font-size:.85em;border:1px solid #a855f744;margin-top:15px}
+.nav{display:flex;justify-content:center;gap:10px;padding:15px;background:#1e293b;border-bottom:1px solid #334155;flex-wrap:wrap}
+.nav a{color:#94a3b8;text-decoration:none;padding:8px 14px;border-radius:8px;font-size:.8em;transition:all .3s}
+.nav a:hover,.nav a.active{background:#a855f722;color:#a855f7}
+.section{background:#1e293b;border-radius:16px;padding:35px;margin:30px 0;border:1px solid #334155}
+.section:hover{border-color:#a855f755}
+.sn{display:inline-block;background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;width:40px;height:40px;border-radius:10px;text-align:center;line-height:40px;font-weight:700;font-size:.9em;margin-left:12px}
+.section h2{font-size:1.4em;color:#f8fafc;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.section h3{color:#a855f7;font-size:1.05em;margin:18px 0 10px;padding-right:15px;border-right:3px solid #a855f7}
+.section p,.section li{color:#cbd5e1;font-size:.93em;line-height:2}
+.section ul{padding-right:25px;margin:10px 0}
+.section li{margin:5px 0}
+.hl{background:#a855f711;border-right:4px solid #a855f7;padding:15px 20px;border-radius:0 10px 10px 0;margin:15px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:.88em}
+th{background:#a855f722;color:#a855f7;padding:11px;text-align:right;border-bottom:2px solid #a855f744}
+td{padding:11px;border-bottom:1px solid #334155;color:#cbd5e1}
+tr:hover td{background:#ffffff08}
+.diagram-box{background:#0f172a;border:1px solid #334155;border-radius:14px;padding:25px;margin:18px 0;overflow-x:auto}
+.diagram-box .title{color:#a855f7;font-weight:700;font-size:1em;margin-bottom:15px;text-align:center}
+.mermaid{direction:ltr;text-align:center}
+.screen-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:15px 0}
+.screen-card{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:18px;text-align:center;transition:border-color .3s}
+.screen-card:hover{border-color:#a855f7}
+.screen-card .icon{font-size:2em;margin-bottom:8px}
+.screen-card .name{font-weight:700;color:#f8fafc;font-size:.9em}
+.screen-card .desc{color:#94a3b8;font-size:.75em;margin-top:4px}
+.code-block{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:15px;margin:12px 0;font-family:'Courier New',monospace;font-size:.82em;color:#a5f3fc;direction:ltr;text-align:left;overflow-x:auto;white-space:pre}
+.layer{background:#0f172a;border-radius:12px;padding:16px;margin:8px 0;border-left:4px solid #a855f7;text-align:center}
+.layer .l-title{font-weight:700;color:#a855f7;font-size:1em}
+.layer .l-desc{color:#94a3b8;font-size:.85em;margin-top:4px}
+footer{text-align:center;padding:30px;color:#64748b;font-size:.85em;border-top:1px solid #334155;margin-top:40px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,theme:'dark',themeVariables:{primaryColor:'#a855f7',primaryTextColor:'#f8fafc',lineColor:'#64748b',fontSize:'13px'}});</script>
+</head>
+<body>
+
+<header>
+<h1>🎨 تطبيق وصّل - Mahmoud Delivery</h1>
+<p>نظام توصيل ذكي متكامل بتقنيات متقدمة</p>
+<span class="badge">🏗️ الفصل الرابع: تصميم النظام (System Design)</span>
+</header>
+
+<nav class="nav">
+<a href="chapter1.html">الفصل الأول</a>
+<a href="chapter2.html">الفصل الثاني</a>
+<a href="chapter3.html">الفصل الثالث</a>
+<a href="chapter4.html" class="active">الفصل الرابع</a>
+</nav>
+
+<div class="container">
+
+<!-- 4.1 البنية المعمارية -->
+<div class="section">
+<h2><span class="sn">4.1</span> البنية المعمارية (System Architecture)</h2>
+<p>يعتمد المشروع على بنية <strong>طبقية (Layered Architecture)</strong> تفصل بين المسؤوليات المختلفة:</p>
+
+<div class="layer"><div class="l-title">🖥️ طبقة العرض (Presentation Layer)</div><div class="l-desc">Screens + Widgets — واجهات المستخدم بإطار Flutter مع Material Design 3</div></div>
+<div class="layer"><div class="l-title">⚙️ طبقة منطق الأعمال (Business Logic Layer)</div><div class="l-desc">Providers + Services — إدارة الحالة وخدمات AI والمسارات والطقس والعملات</div></div>
+<div class="layer"><div class="l-title">🗄️ طبقة البيانات (Data Layer)</div><div class="l-desc">DatabaseHelper + Models — SQLite محلي + Firebase Auth + APIs خارجية</div></div>
+
+<div class="diagram-box">
+<div class="title">Architecture Diagram</div>
+<div class="mermaid">
+graph TB
+    subgraph UI["🖥️ Presentation Layer"]
+        S1["HomeScreen"]
+        S2["LoginScreen"]
+        S3["CartScreen"]
+        S4["OrderTracking"]
+        S5["WalletScreen"]
+        S6["AdminDashboard"]
+        S7["AI Chatbot"]
+        S8["DriverDashboard"]
+    end
+    subgraph BL["⚙️ Business Logic"]
+        P1["ThemeProvider"]
+        P2["LanguageProvider"]
+        P3["CartProvider"]
+        P4["FavoritesProvider"]
+        SV1["AIService"]
+        SV2["WeatherService"]
+        SV3["CurrencyService"]
+        SV4["RoutingService"]
+        SV5["BiometricsService"]
+        SV6["FirebaseAuthService"]
+    end
+    subgraph DL["🗄️ Data Layer"]
+        DB["SQLite Database"]
+        FB["Firebase Auth"]
+        API1["OSRM API"]
+        API2["Weather API"]
+        API3["Exchange API"]
+        API4["DiceBear API"]
+    end
+    UI --> BL --> DL
+</div>
+</div>
+</div>
+
+<!-- 4.2 تصميم الواجهات -->
+<div class="section">
+<h2><span class="sn">4.2</span> تصميم الواجهات (UI Design)</h2>
+<p>تم تصميم أكثر من <strong>34 شاشة</strong> في التطبيق، مقسمة حسب نوع المستخدم:</p>
+
+<h3>شاشات العميل (Customer Screens)</h3>
+<div class="screen-grid">
+<div class="screen-card"><div class="icon">🚀</div><div class="name">Splash Screen</div><div class="desc">شاشة البداية مع الشعار</div></div>
+<div class="screen-card"><div class="icon">📖</div><div class="name">Onboarding</div><div class="desc">شاشات الترحيب التعريفية</div></div>
+<div class="screen-card"><div class="icon">🔐</div><div class="name">Login</div><div class="desc">دخول بالبريد/Google/بصمة</div></div>
+<div class="screen-card"><div class="icon">📝</div><div class="name">Signup</div><div class="desc">تسجيل حساب جديد</div></div>
+<div class="screen-card"><div class="icon">🏠</div><div class="name">Home</div><div class="desc">الرئيسية مع التصنيفات</div></div>
+<div class="screen-card"><div class="icon">🏪</div><div class="name">Store Listing</div><div class="desc">قائمة المتاجر والمطاعم</div></div>
+<div class="screen-card"><div class="icon">🍕</div><div class="name">Product Detail</div><div class="desc">تفاصيل المنتج</div></div>
+<div class="screen-card"><div class="icon">🛒</div><div class="name">Cart</div><div class="desc">سلة التسوق</div></div>
+<div class="screen-card"><div class="icon">💳</div><div class="name">Checkout</div><div class="desc">إتمام الشراء</div></div>
+<div class="screen-card"><div class="icon">📍</div><div class="name">Order Tracking</div><div class="desc">تتبع على الخريطة</div></div>
+<div class="screen-card"><div class="icon">💰</div><div class="name">Wallet</div><div class="desc">المحفظة والعملات</div></div>
+<div class="screen-card"><div class="icon">🤖</div><div class="name">AI Chatbot</div><div class="desc">المساعد الذكي</div></div>
+<div class="screen-card"><div class="icon">❤️</div><div class="name">Favorites</div><div class="desc">المنتجات المفضلة</div></div>
+<div class="screen-card"><div class="icon">👤</div><div class="name">Profile</div><div class="desc">الملف الشخصي</div></div>
+<div class="screen-card"><div class="icon">⚙️</div><div class="name">Settings</div><div class="desc">الإعدادات واللغة</div></div>
+</div>
+
+<h3>شاشات المدير (Admin Screens)</h3>
+<div class="screen-grid">
+<div class="screen-card"><div class="icon">📊</div><div class="name">Dashboard</div><div class="desc">لوحة التحكم الرئيسية</div></div>
+<div class="screen-card"><div class="icon">👥</div><div class="name">Users Mgmt</div><div class="desc">إدارة المستخدمين</div></div>
+<div class="screen-card"><div class="icon">🏪</div><div class="name">Restaurants Mgmt</div><div class="desc">إدارة المطاعم</div></div>
+<div class="screen-card"><div class="icon">📦</div><div class="name">Orders Mgmt</div><div class="desc">إدارة الطلبات</div></div>
+<div class="screen-card"><div class="icon">🎁</div><div class="name">Offers & Coupons</div><div class="desc">إدارة العروض</div></div>
+<div class="screen-card"><div class="icon">📈</div><div class="name">Analytics</div><div class="desc">التحليلات والتنبؤات</div></div>
+</div>
+
+<h3>شاشات السائق (Driver Screens)</h3>
+<div class="screen-grid">
+<div class="screen-card"><div class="icon">🚗</div><div class="name">Driver Dashboard</div><div class="desc">لوحة تحكم السائق</div></div>
+<div class="screen-card"><div class="icon">🗺️</div><div class="name">Route Optimization</div><div class="desc">تحسين المسارات</div></div>
+<div class="screen-card"><div class="icon">📞</div><div class="name">In-App Call</div><div class="desc">اتصال داخلي</div></div>
+</div>
+</div>
+
+<!-- 4.3 تصميم قاعدة البيانات -->
+<div class="section">
+<h2><span class="sn">4.3</span> تصميم قاعدة البيانات (Database Design)</h2>
+<p>تتكون قاعدة البيانات من <strong>11 جدول رئيسي</strong> في SQLite:</p>
+<table>
+<tr><th>الجدول</th><th>الوصف</th><th>الحقول الرئيسية</th></tr>
+<tr><td><strong>users</strong></td><td>بيانات المستخدمين</td><td>id, full_name, email, password, role, wallet_balance, loyalty_points</td></tr>
+<tr><td><strong>restaurants</strong></td><td>المطاعم والمتاجر</td><td>id, name, cuisine, rating, image_url, address</td></tr>
+<tr><td><strong>products</strong></td><td>المنتجات</td><td>id, restaurant_id (FK), name, description, price, image_url</td></tr>
+<tr><td><strong>orders</strong></td><td>الطلبات</td><td>id, user_id (FK), restaurant_id (FK), total_amount, status, created_at</td></tr>
+<tr><td><strong>reviews</strong></td><td>التقييمات</td><td>id, user_id, restaurant_id, rating, comment</td></tr>
+<tr><td><strong>chats</strong></td><td>الرسائل</td><td>id, order_id, sender, message, timestamp</td></tr>
+<tr><td><strong>addresses</strong></td><td>العناوين</td><td>id, label, address, lat, lng</td></tr>
+<tr><td><strong>driver_performance</strong></td><td>أداء السائقين</td><td>driver_id, driver_name, avg_delivery_minutes, performance_score, reward_tier</td></tr>
+<tr><td><strong>order_locations</strong></td><td>مواقع الطلبات</td><td>id, area_name, latitude, longitude, order_count, total_revenue</td></tr>
+<tr><td><strong>app_offers</strong></td><td>العروض</td><td>id, title, description, discount, expiry</td></tr>
+<tr><td><strong>app_coupons</strong></td><td>الكوبونات</td><td>id, code, discount, expiry, max_uses</td></tr>
+</table>
+</div>
+
+<!-- 4.4 Class Diagram -->
+<div class="section">
+<h2><span class="sn">4.4</span> مخطط الأصناف (Class Diagram)</h2>
+<div class="diagram-box">
+<div class="title">Class Diagram - النماذج الرئيسية</div>
+<div class="mermaid">
+classDiagram
+    class AppUser {
+        +String id
+        +String fullName
+        +String email
+        +String role
+        +double walletBalance
+        +int loyaltyPoints
+        +fromMap()
+        +toMap()
+    }
+    class Restaurant {
+        +String id
+        +String name
+        +String cuisine
+        +double rating
+        +String imageUrl
+        +fromMap()
+        +toMap()
+    }
+    class Product {
+        +String id
+        +String restaurantId
+        +String name
+        +double price
+        +String imageUrl
+        +fromMap()
+        +toMap()
+    }
+    class Order {
+        +String id
+        +String userId
+        +String restaurantId
+        +double totalAmount
+        +String status
+        +DateTime createdAt
+    }
+    class DatabaseHelper {
+        -Database _database
+        +login()
+        +registerUser()
+        +getRestaurants()
+        +getProducts()
+        +saveOrder()
+        +getAllOrders()
+        +getDriverPerformances()
+        +getSalesByDay()
+        +getPredictedSales()
+    }
+    class AIService {
+        +getChatResponse()
+        +getSmartRecommendations()
+        +analyzeOrder()
+    }
+    class RoutingService {
+        +getRoute()
+        +compareAlgorithms()
+        +dijkstra()
+        +aStar()
+        +nearestNeighbor()
+    }
+    DatabaseHelper --> AppUser
+    DatabaseHelper --> Restaurant
+    DatabaseHelper --> Product
+    DatabaseHelper --> Order
+    Restaurant "1" --> "*" Product
+    AppUser "1" --> "*" Order
+</div>
+</div>
+</div>
+
+<!-- 4.5 Sequence Diagram -->
+<div class="section">
+<h2><span class="sn">4.5</span> مخطط التسلسل (Sequence Diagram)</h2>
+<div class="diagram-box">
+<div class="title">Sequence Diagram - عملية إتمام طلب</div>
+<div class="mermaid">
+sequenceDiagram
+    actor C as العميل
+    participant UI as واجهة التطبيق
+    participant Cart as CartProvider
+    participant DB as DatabaseHelper
+    participant SQLite as SQLite DB
+
+    C->>UI: إضافة منتجات للسلة
+    UI->>Cart: addToCart(product)
+    C->>UI: الضغط على إتمام الطلب
+    UI->>UI: عرض شاشة Checkout
+    C->>UI: تأكيد الطلب
+    UI->>DB: saveOrder(userId, items, total)
+    DB->>SQLite: INSERT INTO orders
+    SQLite-->>DB: orderId
+    DB-->>UI: تأكيد الحفظ
+    UI->>Cart: clearCart()
+    UI-->>C: عرض شاشة التتبع
+</div>
+</div>
+
+<div class="diagram-box">
+<div class="title">Sequence Diagram - تسجيل الدخول</div>
+<div class="mermaid">
+sequenceDiagram
+    actor U as المستخدم
+    participant UI as LoginScreen
+    participant FB as FirebaseAuth
+    participant DB as DatabaseHelper
+    participant Bio as BiometricsService
+
+    U->>UI: إدخال البريد وكلمة المرور
+    UI->>DB: login(email, password)
+    DB->>DB: SHA-256 hash
+    DB-->>UI: AppUser object
+    UI-->>U: الانتقال للرئيسية
+
+    U->>UI: تسجيل دخول بـ Google
+    UI->>FB: signInWithGoogle()
+    FB-->>UI: UserCredential
+    UI-->>U: الانتقال للرئيسية
+
+    U->>UI: دخول بالبصمة
+    UI->>Bio: authenticate()
+    Bio-->>UI: authenticated
+    UI-->>U: الانتقال للرئيسية
+</div>
+</div>
+</div>
+
+<!-- 4.6 Activity Diagram -->
+<div class="section">
+<h2><span class="sn">4.6</span> مخطط النشاط (Activity Diagram)</h2>
+<div class="diagram-box">
+<div class="title">Activity Diagram - دورة حياة الطلب</div>
+<div class="mermaid">
+graph TD
+    A([بداية]) --> B["العميل يتصفح المتاجر"]
+    B --> C["اختيار منتجات"]
+    C --> D["إضافة إلى السلة"]
+    D --> E{"السلة فارغة؟"}
+    E -->|نعم| B
+    E -->|لا| F["الانتقال للدفع"]
+    F --> G["اختيار العنوان"]
+    G --> H["اختيار طريقة الدفع"]
+    H --> I{"الرصيد كافٍ؟"}
+    I -->|لا| J["رسالة تنبيه"]
+    J --> H
+    I -->|نعم| K["تأكيد الطلب"]
+    K --> L["حالة: Pending"]
+    L --> M["السائق يقبل الطلب"]
+    M --> N["حالة: Preparing"]
+    N --> O["السائق يستلم الطلب"]
+    O --> P["حالة: Out for Delivery"]
+    P --> Q["التتبع على الخريطة"]
+    Q --> R["التسليم للعميل"]
+    R --> S["حالة: Delivered"]
+    S --> T["التقييم"]
+    T --> U([نهاية])
+</div>
+</div>
+</div>
+
+<!-- 4.7 نمط التصميم -->
+<div class="section">
+<h2><span class="sn">4.7</span> أنماط التصميم المستخدمة (Design Patterns)</h2>
+<table>
+<tr><th>النمط</th><th>الاستخدام</th><th>الموقع في المشروع</th></tr>
+<tr><td><strong>Singleton</strong></td><td>ضمان نسخة واحدة من قاعدة البيانات</td><td>DatabaseHelper._privateConstructor()</td></tr>
+<tr><td><strong>Provider</strong></td><td>إدارة الحالة التفاعلية</td><td>ThemeProvider, CartProvider, LanguageProvider</td></tr>
+<tr><td><strong>Repository</strong></td><td>فصل منطق البيانات عن الواجهة</td><td>DataRepository</td></tr>
+<tr><td><strong>Factory</strong></td><td>إنشاء كائنات النماذج من Map</td><td>AppUser.fromMap(), Product.fromMap()</td></tr>
+<tr><td><strong>Observer</strong></td><td>إشعار الواجهة عند تغيير البيانات</td><td>ChangeNotifier + notifyListeners()</td></tr>
+<tr><td><strong>Strategy</strong></td><td>تبديل خوارزميات المسارات</td><td>RoutingService (Dijkstra/A*/NN)</td></tr>
+</table>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 مشروع وصّل - Mahmoud Delivery | تقرير مشروع التخرج - الفصل الرابع</p>
+</footer>
+</body>
+</html>

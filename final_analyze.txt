@@ -1,0 +1,23 @@
+﻿Analyzing ....
+
+  error - lib\services\data_repository.dart:39:9 - The method 'debugPrint' isn't defined for the type 'DataRepository'. Try correcting the name to the name of an existing method, or defining a method named 'debugPrint'. - undefined_method
+  error - lib\services\data_repository.dart:66:9 - The method 'debugPrint' isn't defined for the type 'DataRepository'. Try correcting the name to the name of an existing method, or defining a method named 'debugPrint'. - undefined_method
+warning - lib\screens\checkout_screen.dart:27:9 - The value of the field '_authService' isn't used. Try removing the field, or using it. - unused_field
+warning - lib\screens\driver_dashboard_screen.dart:47:11 - The value of the local variable 'resMap' isn't used. Try removing the variable or using it. - unused_local_variable
+warning - lib\screens\forgot_password_screen.dart:93:13 - The value of the local variable 'db' isn't used. Try removing the variable or using it. - unused_local_variable
+warning - lib\screens\home_screen.dart:380:10 - The declaration '_buildCategoryItem' isn't referenced. Try removing the declaration of '_buildCategoryItem'. - unused_element
+warning - lib\screens\profile_screen.dart:146:8 - The declaration '_showPaymentMethodsDialog' isn't referenced. Try removing the declaration of '_showPaymentMethodsDialog'. - unused_element
+warning - lib\screens\route_optimization_screen.dart:26:8 - The value of the field '_optimized' isn't used. Try removing the field, or using it. - unused_field
+warning - lib\screens\track_parcel_screen.dart:74:15 - The value of the local variable 't' isn't used. Try removing the variable or using it. - unused_local_variable
+   info - fix_all_prints.dart:11:21 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+   info - fix_prints.dart:7:15 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+   info - lib\l10n\app_localizations.dart:1:8 - The import of 'package:flutter/foundation.dart' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart'. Try removing the import directive. - unnecessary_import
+   info - lib\models\database_helper.dart:675:25 - Empty catch block. Try adding statements to the block, adding a comment to the block, or removing the 'catch' clause. - empty_catches
+   info - lib\screens\address_selection_screen.dart:88:38 - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check. Guard a 'State.context' use with a 'mounted' check on the State, and other BuildContext use with a 'mounted' check on the BuildContext. - use_build_context_synchronously
+   info - lib\screens\profile_screen.dart:129:31 - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check. Guard a 'State.context' use with a 'mounted' check on the State, and other BuildContext use with a 'mounted' check on the BuildContext. - use_build_context_synchronously
+   info - lib\screens\profile_screen.dart:131:38 - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check. Guard a 'State.context' use with a 'mounted' check on the State, and other BuildContext use with a 'mounted' check on the BuildContext. - use_build_context_synchronously
+   info - lib\screens\wallet_screen.dart:462:37 - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check. Guard a 'State.context' use with a 'mounted' check on the State, and other BuildContext use with a 'mounted' check on the BuildContext. - use_build_context_synchronously
+   info - lib\screens\wallet_screen.dart:558:31 - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check. Guard a 'State.context' use with a 'mounted' check on the State, and other BuildContext use with a 'mounted' check on the BuildContext. - use_build_context_synchronously
+   info - replace_currency.dart:12:9 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+
+19 issues found.

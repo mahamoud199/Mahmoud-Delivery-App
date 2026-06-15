@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفصل الثالث - تحليل النظام | تطبيق وصّل للتوصيل الذكي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.9}
+.container{max-width:920px;margin:0 auto;padding:40px 30px}
+header{text-align:center;padding:60px 20px;background:linear-gradient(135deg,#1e293b 0%,#0f172a 50%,#1a1a2e 100%);border-bottom:3px solid #10b981}
+header h1{font-size:2.2em;font-weight:900;background:linear-gradient(90deg,#10b981,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px}
+header p{color:#94a3b8;font-size:1.1em}
+.badge{display:inline-block;background:#10b98122;color:#10b981;padding:6px 20px;border-radius:20px;font-size:.85em;border:1px solid #10b98144;margin-top:15px}
+.nav{display:flex;justify-content:center;gap:12px;padding:15px;background:#1e293b;border-bottom:1px solid #334155;flex-wrap:wrap}
+.nav a{color:#94a3b8;text-decoration:none;padding:8px 16px;border-radius:8px;font-size:.82em;transition:all .3s}
+.nav a:hover,.nav a.active{background:#10b98122;color:#10b981}
+.section{background:#1e293b;border-radius:16px;padding:35px;margin:30px 0;border:1px solid #334155;transition:border-color .3s}
+.section:hover{border-color:#10b98155}
+.sn{display:inline-block;background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff;width:40px;height:40px;border-radius:10px;text-align:center;line-height:40px;font-weight:700;font-size:.9em;margin-left:12px}
+.section h2{font-size:1.45em;color:#f8fafc;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.section h3{color:#10b981;font-size:1.05em;margin:18px 0 10px;padding-right:15px;border-right:3px solid #10b981}
+.section p,.section li{color:#cbd5e1;font-size:.93em;line-height:2}
+.section ul,.section ol{padding-right:25px;margin:10px 0}
+.section li{margin:5px 0}
+.hl{background:#10b98111;border-right:4px solid #10b981;padding:15px 20px;border-radius:0 10px 10px 0;margin:15px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:.88em}
+th{background:#10b98122;color:#10b981;padding:11px;text-align:right;border-bottom:2px solid #10b98144}
+td{padding:11px;border-bottom:1px solid #334155;color:#cbd5e1}
+tr:hover td{background:#ffffff08}
+.diagram-box{background:#0f172a;border:1px solid #334155;border-radius:14px;padding:25px;margin:18px 0;overflow-x:auto}
+.diagram-box .title{color:#10b981;font-weight:700;font-size:1em;margin-bottom:15px;text-align:center}
+.diagram-box svg{display:block;margin:0 auto}
+.mermaid{direction:ltr;text-align:center}
+.req-card{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:16px;margin:10px 0;transition:border-color .3s}
+.req-card:hover{border-color:#10b981}
+.req-id{display:inline-block;background:#10b98122;color:#10b981;padding:2px 10px;border-radius:6px;font-size:.8em;font-weight:700;margin-left:8px}
+.req-title{font-weight:700;color:#f8fafc}
+.actor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:15px 0}
+.actor{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:20px;text-align:center;transition:border-color .3s}
+.actor:hover{border-color:#10b981}
+.actor .icon{font-size:2.5em;margin-bottom:8px}
+.actor .name{font-weight:700;color:#f8fafc;font-size:1.05em}
+.actor .desc{color:#94a3b8;font-size:.82em;margin-top:6px}
+footer{text-align:center;padding:30px;color:#64748b;font-size:.85em;border-top:1px solid #334155;margin-top:40px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,theme:'dark',themeVariables:{primaryColor:'#10b981',primaryTextColor:'#f8fafc',lineColor:'#64748b',fontSize:'14px'}});</script>
+</head>
+<body>
+
+<header>
+<h1>⚙️ تطبيق وصّل - Mahmoud Delivery</h1>
+<p>نظام توصيل ذكي متكامل بتقنيات متقدمة</p>
+<span class="badge">🔍 الفصل الثالث: تحليل النظام (System Analysis)</span>
+</header>
+
+<nav class="nav">
+<a href="chapter1.html">الفصل الأول</a>
+<a href="chapter2.html">الفصل الثاني</a>
+<a href="chapter3.html" class="active">الفصل الثالث</a>
+</nav>
+
+<div class="container">
+
+<!-- 3.1 تحليل المستخدمين -->
+<div class="section">
+<h2><span class="sn">3.1</span> تحليل المستخدمين (User Analysis)</h2>
+<p>يخدم النظام ثلاثة أنواع رئيسية من المستخدمين، لكل منهم صلاحيات ووظائف مختلفة:</p>
+<div class="actor-grid">
+<div class="actor">
+<div class="icon">👤</div>
+<div class="name">العميل (Customer)</div>
+<div class="desc">يتصفح المتاجر والمنتجات، يطلب ويتتبع الطلبات، يدير محفظته ونقاط الولاء، يتواصل مع المساعد الذكي</div>
+</div>
+<div class="actor">
+<div class="icon">🚗</div>
+<div class="name">السائق (Driver)</div>
+<div class="desc">يستقبل الطلبات ويوصلها، يستخدم الخريطة والتنقل، يُحدّث حالة الطلب، يتواصل مع العملاء</div>
+</div>
+<div class="actor">
+<div class="icon">👨‍💼</div>
+<div class="name">مدير النظام (Admin)</div>
+<div class="desc">يدير المستخدمين والمطاعم والطلبات، يراقب التحليلات والإحصائيات، يدير العروض والكوبونات</div>
+</div>
+</div>
+</div>
+
+<!-- 3.2 المتطلبات الوظيفية -->
+<div class="section">
+<h2><span class="sn">3.2</span> المتطلبات الوظيفية (Functional Requirements)</h2>
+
+<h3>وحدة المصادقة والأمان</h3>
+<div class="req-card"><span class="req-id">FR-01</span> <span class="req-title">التسجيل وتسجيل الدخول بالبريد الإلكتروني وكلمة المرور مع تشفير SHA-256.</span></div>
+<div class="req-card"><span class="req-id">FR-02</span> <span class="req-title">تسجيل الدخول بحساب Google عبر Firebase Authentication.</span></div>
+<div class="req-card"><span class="req-id">FR-03</span> <span class="req-title">المصادقة البيومترية (بصمة الإصبع / الوجه) عبر local_auth.</span></div>
+<div class="req-card"><span class="req-id">FR-04</span> <span class="req-title">استرجاع كلمة المرور عبر سؤال الأمان الشخصي.</span></div>
+
+<h3>وحدة التصفح والطلبات</h3>
+<div class="req-card"><span class="req-id">FR-05</span> <span class="req-title">عرض المتاجر والمطاعم مع التصنيفات والبحث.</span></div>
+<div class="req-card"><span class="req-id">FR-06</span> <span class="req-title">عرض تفاصيل المنتجات مع الصور والأسعار والتقييمات.</span></div>
+<div class="req-card"><span class="req-id">FR-07</span> <span class="req-title">إدارة سلة التسوق (إضافة، حذف، تعديل الكمية).</span></div>
+<div class="req-card"><span class="req-id">FR-08</span> <span class="req-title">إتمام عملية الشراء مع اختيار العنوان وطريقة الدفع.</span></div>
+<div class="req-card"><span class="req-id">FR-09</span> <span class="req-title">تتبع حالة الطلب في الوقت الحقيقي على الخريطة.</span></div>
+<div class="req-card"><span class="req-id">FR-10</span> <span class="req-title">عرض سجل الطلبات السابقة مع التفاصيل.</span></div>
+
+<h3>وحدة المحفظة والمالية</h3>
+<div class="req-card"><span class="req-id">FR-11</span> <span class="req-title">عرض رصيد المحفظة الإلكترونية ونقاط الولاء.</span></div>
+<div class="req-card"><span class="req-id">FR-12</span> <span class="req-title">تحويل العملات بأسعار صرف لحظية (ExchangeRate API).</span></div>
+<div class="req-card"><span class="req-id">FR-13</span> <span class="req-title">إيداع وسحب الأموال من المحفظة.</span></div>
+
+<h3>وحدة الذكاء الاصطناعي</h3>
+<div class="req-card"><span class="req-id">FR-14</span> <span class="req-title">المساعد الذكي (AI Chatbot) للرد على استفسارات العملاء.</span></div>
+<div class="req-card"><span class="req-id">FR-15</span> <span class="req-title">توصيات المنتجات الذكية بناءً على سلوك المستخدم.</span></div>
+<div class="req-card"><span class="req-id">FR-16</span> <span class="req-title">مقارنة خوارزميات المسارات (Dijkstra, A*, NN).</span></div>
+
+<h3>وحدة الإدارة</h3>
+<div class="req-card"><span class="req-id">FR-17</span> <span class="req-title">لوحة تحكم إدارية بإحصائيات (طلبات، إيرادات، مستخدمين).</span></div>
+<div class="req-card"><span class="req-id">FR-18</span> <span class="req-title">إدارة المستخدمين (تعديل الأدوار، الحذف).</span></div>
+<div class="req-card"><span class="req-id">FR-19</span> <span class="req-title">إدارة المطاعم والمنتجات (إضافة، تعديل، حذف).</span></div>
+<div class="req-card"><span class="req-id">FR-20</span> <span class="req-title">إدارة العروض والكوبونات مع تواريخ صلاحية.</span></div>
+<div class="req-card"><span class="req-id">FR-21</span> <span class="req-title">تحليل أداء السائقين ومناطق التوصيل الأكثر طلباً.</span></div>
+<div class="req-card"><span class="req-id">FR-22</span> <span class="req-title">تنبؤ المبيعات للأيام القادمة بالمتوسط المتحرك.</span></div>
+</div>
+
+<!-- 3.3 المتطلبات غير الوظيفية -->
+<div class="section">
+<h2><span class="sn">3.3</span> المتطلبات غير الوظيفية (Non-Functional Requirements)</h2>
+<table>
+<tr><th>الرمز</th><th>المتطلب</th><th>الوصف</th></tr>
+<tr><td><strong>NFR-01</strong></td><td>الأداء</td><td>يجب أن يستجيب التطبيق لأي تفاعل خلال أقل من 2 ثانية.</td></tr>
+<tr><td><strong>NFR-02</strong></td><td>الأمان</td><td>تشفير كلمات المرور بـ SHA-256 وتخزين آمن للبيانات الحساسة.</td></tr>
+<tr><td><strong>NFR-03</strong></td><td>قابلية الاستخدام</td><td>واجهة سهلة وبديهية تحقق درجة SUS أعلى من 70.</td></tr>
+<tr><td><strong>NFR-04</strong></td><td>التوافقية</td><td>يعمل على Android 5.0+ و iOS 12+ بأداء متسق.</td></tr>
+<tr><td><strong>NFR-05</strong></td><td>التوفر</td><td>العمل بدون إنترنت (Offline) مع مزامنة عند الاتصال.</td></tr>
+<tr><td><strong>NFR-06</strong></td><td>تعدد اللغات</td><td>دعم كامل للعربية (RTL) والإنجليزية (LTR) مع تبديل فوري.</td></tr>
+<tr><td><strong>NFR-07</strong></td><td>قابلية الصيانة</td><td>بنية Provider + Repository تسهّل الصيانة والتوسعة.</td></tr>
+<tr><td><strong>NFR-08</strong></td><td>قابلية التوسع</td><td>بنية معمارية تسمح بإضافة ميزات جديدة دون إعادة هيكلة.</td></tr>
+</table>
+</div>
+
+<!-- 3.4 Use Case Diagram -->
+<div class="section">
+<h2><span class="sn">3.4</span> مخطط حالات الاستخدام (Use Case Diagram)</h2>
+<div class="diagram-box">
+<div class="title">Use Case Diagram - نظام وصّل للتوصيل</div>
+<div class="mermaid">
+graph LR
+    subgraph النظام["🖥️ نظام وصّل"]
+        UC1["تسجيل / دخول"]
+        UC2["تصفح المتاجر"]
+        UC3["إضافة للسلة"]
+        UC4["إتمام الطلب"]
+        UC5["تتبع الطلب"]
+        UC6["إدارة المحفظة"]
+        UC7["محادثة AI"]
+        UC8["تقييم الخدمة"]
+        UC9["استقبال طلبات"]
+        UC10["تحديث حالة"]
+        UC11["عرض الخريطة"]
+        UC12["لوحة التحكم"]
+        UC13["إدارة مستخدمين"]
+        UC14["إدارة مطاعم"]
+        UC15["تحليلات وتنبؤات"]
+        UC16["إدارة عروض"]
+    end
+    C["👤 عميل"] --> UC1 & UC2 & UC3 & UC4 & UC5 & UC6 & UC7 & UC8
+    D["🚗 سائق"] --> UC1 & UC9 & UC10 & UC11
+    A["👨‍💼 مدير"] --> UC1 & UC12 & UC13 & UC14 & UC15 & UC16
+</div>
+</div>
+</div>
+
+<!-- 3.5 DFD -->
+<div class="section">
+<h2><span class="sn">3.5</span> مخطط تدفق البيانات (Data Flow Diagram)</h2>
+
+<h3>المستوى 0 - مخطط السياق</h3>
+<div class="diagram-box">
+<div class="title">Context Diagram - Level 0</div>
+<div class="mermaid">
+graph LR
+    C["👤 العميل"] -->|"طلب / تسجيل / دفع"| S["⚙️ نظام وصّل"]
+    S -->|"تأكيد / تتبع / إشعارات"| C
+    D["🚗 السائق"] -->|"قبول طلب / تحديث موقع"| S
+    S -->|"طلبات جديدة / مسار"| D
+    A["👨‍💼 المدير"] -->|"إعدادات / إدارة"| S
+    S -->|"تقارير / إحصائيات"| A
+    API["🌐 APIs خارجية"] -->|"طقس / عملات / خرائط"| S
+</div>
+</div>
+
+<h3>المستوى 1 - التفصيلي</h3>
+<div class="diagram-box">
+<div class="title">DFD Level 1</div>
+<div class="mermaid">
+graph TB
+    C["👤 العميل"] -->|"بيانات تسجيل"| P1["1.0 إدارة المصادقة"]
+    P1 -->|"بيانات مستخدم"| DB1[("🗄️ Users DB")]
+    C -->|"اختيار منتجات"| P2["2.0 إدارة الطلبات"]
+    P2 -->|"تفاصيل طلب"| DB2[("🗄️ Orders DB")]
+    P2 -->|"إشعار طلب جديد"| D["🚗 السائق"]
+    D -->|"تحديث الحالة"| P3["3.0 التتبع والتوصيل"]
+    P3 -->|"موقع لحظي"| C
+    C -->|"عمليات مالية"| P4["4.0 المحفظة والمالية"]
+    P4 -->|"رصيد / نقاط"| DB1
+    A["👨‍💼 المدير"] -->|"استعلامات"| P5["5.0 التحليلات"]
+    P5 -->|"بيانات"| DB2
+    P5 -->|"تقارير"| A
+</div>
+</div>
+</div>
+
+<!-- 3.6 ERD -->
+<div class="section">
+<h2><span class="sn">3.6</span> مخطط علاقات الكيانات (ERD)</h2>
+<div class="diagram-box">
+<div class="title">Entity Relationship Diagram</div>
+<div class="mermaid">
+erDiagram
+    USERS {
+        string id PK
+        string full_name
+        string email
+        string phone
+        string role
+        string password
+        float wallet_balance
+        int loyalty_points
+        string security_question
+        string security_answer
+    }
+    RESTAURANTS {
+        string id PK
+        string name
+        string cuisine
+        float rating
+        string image_url
+        string address
+    }
+    PRODUCTS {
+        string id PK
+        string restaurant_id FK
+        string name
+        string description
+        float price
+        string image_url
+    }
+    ORDERS {
+        string id PK
+        string user_id FK
+        string restaurant_id FK
+        float total_amount
+        string status
+        datetime created_at
+    }
+    REVIEWS {
+        string id PK
+        string user_id FK
+        string restaurant_id FK
+        int rating
+        string comment
+    }
+    CHATS {
+        string id PK
+        string order_id FK
+        string sender
+        string message
+        datetime timestamp
+    }
+    ADDRESSES {
+        int id PK
+        string label
+        string address
+        float lat
+        float lng
+    }
+    DRIVER_PERFORMANCE {
+        string driver_id PK
+        string driver_name
+        float avg_delivery_minutes
+        float customer_rating
+        int completed_orders
+        float performance_score
+        string reward_tier
+    }
+    ORDER_LOCATIONS {
+        string id PK
+        string area_name
+        float latitude
+        float longitude
+        int order_count
+        float total_revenue
+    }
+    APP_OFFERS {
+        string id PK
+        string title
+        string description
+        float discount
+        datetime expiry
+    }
+    APP_COUPONS {
+        string id PK
+        string code
+        float discount
+        datetime expiry
+        int max_uses
+    }
+
+    USERS ||--o{ ORDERS : "places"
+    USERS ||--o{ REVIEWS : "writes"
+    RESTAURANTS ||--o{ PRODUCTS : "has"
+    RESTAURANTS ||--o{ ORDERS : "receives"
+    RESTAURANTS ||--o{ REVIEWS : "gets"
+    ORDERS ||--o{ CHATS : "has"
+</div>
+</div>
+</div>
+
+<!-- 3.7 وصف العمليات -->
+<div class="section">
+<h2><span class="sn">3.7</span> وصف العمليات الرئيسية</h2>
+
+<h3>عملية 1: تسجيل مستخدم جديد</h3>
+<table>
+<tr><th>البند</th><th>التفصيل</th></tr>
+<tr><td>المدخلات</td><td>الاسم الكامل، البريد الإلكتروني، كلمة المرور، سؤال الأمان</td></tr>
+<tr><td>المعالجة</td><td>التحقق من عدم تكرار البريد → تشفير كلمة المرور SHA-256 → حفظ في جدول users</td></tr>
+<tr><td>المخرجات</td><td>حساب مستخدم جديد بمحفظة رصيد 0 ونقاط ولاء 0</td></tr>
+<tr><td>الاستثناءات</td><td>البريد مستخدم مسبقاً → رسالة خطأ</td></tr>
+</table>
+
+<h3>عملية 2: إتمام طلب</h3>
+<table>
+<tr><th>البند</th><th>التفصيل</th></tr>
+<tr><td>المدخلات</td><td>محتويات السلة، عنوان التوصيل، طريقة الدفع</td></tr>
+<tr><td>المعالجة</td><td>حساب المجموع → خصم الكوبون إن وُجد → إنشاء سجل في orders → إشعار السائق</td></tr>
+<tr><td>المخرجات</td><td>طلب بحالة "pending" مع رقم تتبع فريد</td></tr>
+<tr><td>الاستثناءات</td><td>رصيد محفظة غير كافٍ → رسالة تنبيه</td></tr>
+</table>
+
+<h3>عملية 3: تتبع الطلب</h3>
+<table>
+<tr><th>البند</th><th>التفصيل</th></tr>
+<tr><td>المدخلات</td><td>رقم الطلب، موقع السائق الحالي</td></tr>
+<tr><td>المعالجة</td><td>جلب إحداثيات السائق → حساب المسار عبر OSRM → تقدير وقت الوصول ETA</td></tr>
+<tr><td>المخرجات</td><td>خريطة تفاعلية بموقع السائق ومسار التوصيل ووقت الوصول المتوقع</td></tr>
+<tr><td>الاستثناءات</td><td>فقدان اتصال GPS → عرض آخر موقع معروف</td></tr>
+</table>
+
+<h3>عملية 4: تحليل أداء السائقين</h3>
+<table>
+<tr><th>البند</th><th>التفصيل</th></tr>
+<tr><td>المدخلات</td><td>بيانات السائقين من جدول driver_performance</td></tr>
+<tr><td>المعالجة</td><td>حساب متوسط وقت التوصيل → نسبة الالتزام → التقييم → تحديد مستوى المكافأة</td></tr>
+<tr><td>المخرجات</td><td>ترتيب السائقين مع مستويات المكافآت (Gold, Silver, Bronze, Warning)</td></tr>
+</table>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 مشروع وصّل - Mahmoud Delivery | تقرير مشروع التخرج - الفصل الثالث</p>
+</footer>
+
+</body>
+</html>
